@@ -1,0 +1,18 @@
+{% extends "curso/base.html" %}
+{% block content %}
+<h1>Temas de POO</h1>
+<ul>
+  {% for tema in temas %}
+    <li>
+      <a href="{% url 'curso:tema_detalle' slug=tema.slug %}">
+        {{ tema.titulo }}
+      </a>
+      {% if tema.descripcion_corta %}
+        – {{ tema.descripcion_corta }}
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>No hay temas registrados.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

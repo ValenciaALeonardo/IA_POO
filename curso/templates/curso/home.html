@@ -1,0 +1,21 @@
+{% extends "curso/base.html" %}
+{% block content %}
+<h1 class="mb-3">Bienvenido a ProgaSoft</h1>
+<p>Plataforma interactiva para aprender Programación Orientada a Objetos (POO) en Java, con apoyo de análisis automático de código.</p>
+
+<h2 class="mt-4">Temas disponibles</h2>
+<ul>
+  {% for tema in temas %}
+    <li>
+      <a href="{% url 'curso:tema_detalle' slug=tema.slug %}">
+        {{ tema.titulo }}
+      </a>
+      {% if tema.descripcion_corta %}
+        – {{ tema.descripcion_corta }}
+      {% endif %}
+    </li>
+  {% empty %}
+    <li>Aún no hay temas registrados.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

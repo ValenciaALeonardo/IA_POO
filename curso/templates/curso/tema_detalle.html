@@ -1,0 +1,18 @@
+{% extends "curso/base.html" %}
+{% block content %}
+<h1>{{ tema.titulo }}</h1>
+<p>{{ tema.contenido|linebreaks }}</p>
+
+<h2 class="mt-4">Ejercicios</h2>
+<ul>
+  {% for ejercicio in ejercicios %}
+    <li>
+      <a href="{% url 'curso:ejercicio_detalle' pk=ejercicio.pk %}">
+        {{ ejercicio.titulo }} ({{ ejercicio.get_nivel_display }})
+      </a>
+    </li>
+  {% empty %}
+    <li>No hay ejercicios para este tema.</li>
+  {% endfor %}
+</ul>
+{% endblock %}
