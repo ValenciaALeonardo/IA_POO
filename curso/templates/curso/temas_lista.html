@@ -1,18 +1,44 @@
 {% extends "curso/base.html" %}
+
+{% block title %}ProgaSoft – Temas{% endblock %}
+
 {% block content %}
-<h1>Temas de POO</h1>
-<ul>
-  {% for tema in temas %}
-    <li>
-      <a href="{% url 'curso:tema_detalle' slug=tema.slug %}">
-        {{ tema.titulo }}
-      </a>
-      {% if tema.descripcion_corta %}
-        – {{ tema.descripcion_corta }}
-      {% endif %}
-    </li>
-  {% empty %}
-    <li>No hay temas registrados.</li>
-  {% endfor %}
-</ul>
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <section class="card card-proga">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Temas de Programación Orientada a Objetos</h1>
+        <p class="text-secondary small mb-4">
+          Elige un tema para revisar la teoría y acceder a sus ejercicios.
+        </p>
+
+        <ul class="list-group list-group-flush">
+          {% for tema in temas %}
+            <li
+              class="list-group-item bg-transparent text-light d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <a
+                  href="{% url 'curso:tema_detalle' slug=tema.slug %}"
+                  class="fw-semibold text-decoration-none text-info"
+                >
+                  {{ tema.titulo }}
+                </a>
+                {% if tema.descripcion_corta %}
+                  <div class="text-secondary small">
+                    {{ tema.descripcion_corta }}
+                  </div>
+                {% endif %}
+              </div>
+            </li>
+          {% empty %}
+            <li class="list-group-item bg-transparent text-secondary">
+              No hay temas registrados todavía.
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
 {% endblock %}

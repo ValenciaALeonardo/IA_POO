@@ -1,21 +1,64 @@
 {% extends "curso/base.html" %}
-{% block content %}
-<h1 class="mb-3">Bienvenido a ProgaSoft</h1>
-<p>Plataforma interactiva para aprender Programación Orientada a Objetos (POO) en Java, con apoyo de análisis automático de código.</p>
 
-<h2 class="mt-4">Temas disponibles</h2>
-<ul>
-  {% for tema in temas %}
-    <li>
-      <a href="{% url 'curso:tema_detalle' slug=tema.slug %}">
-        {{ tema.titulo }}
-      </a>
-      {% if tema.descripcion_corta %}
-        – {{ tema.descripcion_corta }}
-      {% endif %}
-    </li>
-  {% empty %}
-    <li>Aún no hay temas registrados.</li>
-  {% endfor %}
-</ul>
+{% block title %}ProgaSoft – Inicio{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <!-- Hero -->
+    <section class="card card-proga mb-4">
+      <div class="card-body">
+        <h1 class="h3 mb-3">Bienvenido a <span class="text-info">ProgaSoft</span></h1>
+        <p class="mb-2">
+          Esta plataforma te ayuda a aprender
+          <strong>Programación Orientada a Objetos (POO) en Java</strong>
+          de forma práctica.
+        </p>
+        <p class="text-secondary mb-3">
+          Lee los temas teóricos, resuelve ejercicios y envía tu código para ser
+          analizado por un asistente con <strong>Inteligencia Artificial</strong>.
+        </p>
+        <a href="{% url 'curso:temas_lista' %}" class="btn btn-outline-info btn-sm">
+          Ver todos los temas
+        </a>
+      </div>
+    </section>
+
+    <!-- Lista de temas -->
+    <section class="card card-proga-light">
+      <div class="card-body">
+        <h2 class="h5 mb-3">Temas disponibles</h2>
+
+        <ul class="list-group list-group-flush">
+          {% for tema in temas %}
+            <li
+              class="list-group-item bg-transparent text-light d-flex justify-content-between align-items-center"
+            >
+              <div>
+                <a
+                  href="{% url 'curso:tema_detalle' slug=tema.slug %}"
+                  class="fw-semibold text-decoration-none text-info"
+                >
+                  {{ tema.titulo }}
+                </a>
+                {% if tema.descripcion_corta %}
+                  <div class="text-secondary small">
+                    {{ tema.descripcion_corta }}
+                  </div>
+                {% endif %}
+              </div>
+              <span class="badge bg-info text-dark badge-nivel">
+                POO
+              </span>
+            </li>
+          {% empty %}
+            <li class="list-group-item bg-transparent text-secondary">
+              Aún no hay temas registrados. Entra al panel de administración para crear el primero.
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
 {% endblock %}
