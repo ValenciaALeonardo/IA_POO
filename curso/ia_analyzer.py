@@ -3,6 +3,7 @@ import json
 from dataclasses import dataclass, field
 from typing import List, Optional
 
+
 # Intentamos importar Groq; si no está instalado, no tronamos el proyecto
 try:
     from groq import Groq
@@ -24,6 +25,8 @@ class AnalysisResult:
     codigo_aceptable: bool
     problemas: List[AnalysisIssue] = field(default_factory=list)
     comentario_general: str = ""
+    score: int = 0          # NUEVO
+    nivel: str = "Sin nivel" # NUEVO
 
 
 def _crear_cliente_groq() -> Optional["Groq"]:  # type: ignore
@@ -92,11 +95,16 @@ def _analisis_basico_sin_ia(codigo_fuente: str, ejercicio: Optional[Ejercicio] =
         comentario = (
             "Tu solución tiene algunos puntos por mejorar. Revisa las observaciones y corrige tu código."
         )
+    
+    score = max(0, 100 - (len(problemas) * 20))
+    nivel = "Básico" if score < 60 else "Intermedio" if score < 85 else "Avanzado"
 
     return AnalysisResult(
         codigo_aceptable=codigo_aceptable,
         problemas=problemas,
         comentario_general=comentario + "\n\n[Modo sin IA real: usando reglas básicas.]",
+        score=score,
+        nivel=nivel,
     )
 
 
@@ -131,6 +139,7 @@ def analizar_codigo(codigo_fuente: str, ejercicio: Optional[Ejercicio] = None) -
             "- Pequeñas mejoras de estilo (espacios, mayúsculas/minúsculas), "
             "pero SIN marcar como errores graves.\n"
             "NO inventes requisitos que el enunciado no menciona."
+            "Si es programa cumple, solo felicitalo"
         )
     elif nivel == "INTERMEDIO":
         instruccion_nivel = (
@@ -150,6 +159,8 @@ def analizar_codigo(codigo_fuente: str, ejercicio: Optional[Ejercicio] = None) -
         "Estás ayudando a un estudiante principiante que está resolviendo un ejercicio. "
         "Debes analizar su código Java y devolver retroalimentación estructurada. "
         "No inventes requisitos que el enunciado no menciona."
+        "No pidas algo muy espesifico que el enunciado no menciona."
+        "No sugiera como debe de llamarse una clase."
     )
 
     user_msg = (
@@ -157,6 +168,7 @@ def analizar_codigo(codigo_fuente: str, ejercicio: Optional[Ejercicio] = None) -
         "INSTRUCCIONES IMPORTANTES:\n"
         "- Analiza el código Java del estudiante.\n"
         "- Evalúa si el código cumple con lo que pide el enunciado.\n"
+        "- No inventes requisitos que el enunciado no menciona.\n"
         "- Si el código cumple razonablemente el enunciado, marca "
         '"codigo_aceptable": true.\n'
         "- Señala solo problemas REALES; no menciones cosas que no afectan la consigna.\n"
@@ -209,10 +221,15 @@ def analizar_codigo(codigo_fuente: str, ejercicio: Optional[Ejercicio] = None) -
                 )
             )
 
+        score = 100 - (len(problemas) * 20)
+        nivel = "Básico" if score < 60 else "Intermedio" if score < 85 else "Avanzado"
+
         return AnalysisResult(
             codigo_aceptable=data.get("codigo_aceptable", False),
             problemas=problemas,
             comentario_general=data.get("comentario_general", ""),
+            score=score,
+            nivel=nivel,
         )
 
     except Exception as e:

@@ -1,0 +1,97 @@
+/* Fondo general del admin */
+body,
+#container {
+  background-color: #020617;
+  color: #e5e7eb;
+}
+
+/* Header superior */
+#header {
+  background: #020617;
+  border-bottom: 1px solid #4b5563;
+}
+
+#header h1,
+#header h1 a {
+  color: #38bdf8; /* celestito */
+}
+
+/* Breadcrumbs (barra de navegación abajo del header) */
+div.breadcrumbs {
+  background: #020617;
+  border-bottom: 1px solid #4b5563;
+  color: #cbd5f5;
+}
+
+/* Links */
+a,
+a:link,
+a:visited {
+  color: #38bdf8;
+}
+
+a:hover {
+  color: #7dd3fc;
+}
+
+/* Tablas y módulos */
+.module h2,
+.module caption {
+  background: #020617;
+  color: #e5e7eb;
+  border-bottom: 1px solid #4b5563;
+}
+
+.module {
+  background: #020617;
+  border: 1px solid #4b5563;
+}
+
+/* Filas de las tablas */
+#changelist table tbody tr:nth-child(odd),
+.row1 {
+  background: #020617;
+}
+
+#changelist table tbody tr:nth-child(even),
+.row2 {
+  background: #020617;
+}
+
+/* Inputs y selects */
+input,
+select,
+textarea {
+  background-color: #020617;
+  color: #e5e7eb;
+  border: 1px solid #4b5563;
+}
+
+/* Botones */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input {
+  background: #38bdf8;
+  border-color: #0ea5e9;
+  color: #020617;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover {
+  background: #7dd3fc;
+}
+
+/* Mensajes (success, warning, error) */
+.success {
+  background-color: #022c22;
+  color: #bbf7d0;
+}
+
+.errornote,
+.errorlist li {
+  background: #450a0a;
+  color: #fecaca;
+}

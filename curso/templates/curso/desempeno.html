@@ -1,0 +1,136 @@
+{% extends "curso/base.html" %}
+
+{% block title %}Mi desempeño – ProgaSoft{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+
+    <section class="card card-proga mb-4">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Mi desempeño en esta sesión</h1>
+
+        {% if total_intentos == 0 %}
+          <p class="mb-0 text-secondary">
+            Aún no has enviado ninguna solución en esta sesión.
+            Regresa a los ejercicios, pega tu código Java y analiza con la IA.
+          </p>
+        {% else %}
+          <p class="mb-2">
+            <strong>Ejercicios intentados:</strong>
+            {{ total_intentos }}
+          </p>
+
+          {% if promedio %}
+            <p class="mb-2">
+              <strong>Promedio de puntaje:</strong>
+              {{ promedio|floatformat:1 }}/100
+            </p>
+          {% endif %}
+
+            {% if nivel_sesion %}
+                <div class ="alert alert-info text-dark py-2">
+                    <strong>Nivel de sesion:</strong> {{ nivel_sesion }}<br>
+                    <span class = small>{{ mensaje_sesion }}</span>
+                </div>
+            {% endif %}
+
+
+          <h2 class="h6 mt-4 mb-2">Distribución de niveles asignados por la IA</h2>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-secondary">
+              Básico: {{ niveles.Básico }}
+            </span>
+            <span class="badge bg-info text-dark">
+              Intermedio: {{ niveles.Intermedio }}
+            </span>
+            <span class="badge bg-success">
+              Avanzado: {{ niveles.Avanzado }}
+            </span>
+            <span class="badge bg-dark">
+              Sin nivel: {{ niveles.Sin_nivel }}
+            </span>
+          </div>
+
+          <p class="small text-secondary mb-3">
+            <em>
+              Este resumen sólo considera lo que has hecho en esta sesión del navegador.
+              Si cierras la ventana o borras el historial, los datos de desempeño se pierden.
+            </em>
+          </p>
+
+          <div class="d-flex justify-content-end mb-2">
+            <a
+              href="{% url 'curso:limpiar_desempeno' %}"
+              class="btn btn-outline-light btn-sm"
+            >
+              Reiniciar desempeño de esta sesión
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if total_intentos > 0 %}
+      <section class="card card-proga-light">
+        <div class="card-body">
+          <h2 class="h5 mb-3">Historial de intentos</h2>
+
+          <div class="table-responsive">
+            <table class="table table-sm table-dark table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Ejercicio</th>
+                  <th scope="col">Nivel ejercicio</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Nivel IA</th>
+                  <th scope="col">Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for intento in historial %}
+                  <tr>
+                    <td class="small">{{ intento.fecha }}</td>
+                    <td class="small">
+                      {{ intento.ejercicio_titulo }}
+                    </td>
+                    <td class="small">
+                      {{ intento.nivel_ejercicio }}
+                    </td>
+                    <td>
+                      {% if intento.score %}
+                        {{ intento.score }}/100
+                      {% else %}
+                        —
+                      {% endif %}
+                    </td>
+                    <td class="small">
+                      {{ intento.nivel_ia|default:"Sin nivel" }}
+                    </td>
+                    <td>
+                      {% if intento.aceptado %}
+                        <span class="badge bg-success">Aceptado</span>
+                      {% else %}
+                        <span class="badge bg-secondary">Por mejorar</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+
+          <p class="small text-secondary mt-3 mb-0">
+            Tip: puedes usar este historial para ver tu progreso mientras practicas.
+            No se guarda en base de datos ni se asocia a un usuario, sólo vive en esta sesión.
+          </p>
+        </div>
+      </section>
+    {% endif %}
+
+  </div>
+</div>
+
+{% endblock %}
